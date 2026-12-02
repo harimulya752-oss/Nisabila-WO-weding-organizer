@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nisabila WO Wedding Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdfb;--surface:#f7ece8;--ink:#2a2024;--muted:#6b5a5f;--green:#1f3a33;--on-green:#fffdfb;--gold:#a87a2f;--line:#e6d3cd;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Nunito Sans",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a18;--surface:#1f2623;--ink:#f3e9e5;--muted:#b9a9ac;--green:#2d5448;--on-green:#fffdfb;--gold:#d4a85a;--line:#33403b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161a18;--surface:#1f2623;--ink:#f3e9e5;--muted:#b9a9ac;--green:#2d5448;--on-green:#fffdfb;--gold:#d4a85a;--line:#33403b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;max-width:1080px;margin:0 auto}
+.logo{font:700 1.5rem var(--serif);text-decoration:none;color:var(--green)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{color:var(--gold)}}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:600;font-size:.95rem}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:var(--sans)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--gold)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+.hero p{color:var(--muted);max-width:46ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.arch{aspect-ratio:3/4;max-width:360px;margin-left:auto;width:100%;border-radius:999px 999px 14px 14px;border:2px solid var(--gold);padding:12px}
+.arch div{height:100%;border-radius:999px 999px 8px 8px;background:var(--green);color:var(--on-green);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:28px 20px;background-image:radial-gradient(circle at 50% 18%,rgba(212,168,90,.35),transparent 45%)}
+.arch .big{font:600 3.4rem/1 var(--serif);margin-bottom:6px}
+.arch small{opacity:.85;font-size:.9rem}
+section{padding:64px 0}
+.soft{background:var(--surface)}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 18px;border-radius:999px;font:600 .95rem var(--sans);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.item .ic{font-size:2rem}
+.item h3{font-size:1.4rem}
+.item p{margin:0;color:var(--muted);font-size:.95rem}
+.item .tag{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--gold);color:var(--ink);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;text-decoration:none}.item .tag:hover,.item .tag:active{background:var(--gold);color:#1f1a1c}.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--green);color:var(--on-green);font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.why h3{font-size:1.5rem;margin-bottom:6px}
+.why p{margin:0;color:var(--muted)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--gold);padding-top:14px}
+.steps li::before{content:counter(s);font:600 2rem var(--serif);color:var(--gold);display:block}
+.steps b{display:block;font-family:var(--serif);font-size:1.35rem}
+.steps span{color:var(--muted);font-size:.95rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:.92rem}
+input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+footer{background:var(--green);color:var(--on-green);padding:32px 0;text-align:center;font-size:.92rem}
+@media (max-width:760px){.hero,.contact{grid-template-columns:1fr}.arch{margin:0 auto;max-width:300px}nav ul{display:none}section{padding:48px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="#atas">Nisabila WO</a>
+<ul><li><a href="#sewa">Sewa Alat</a></li><li><a href="#alasan">Keunggulan</a></li><li><a href="#pesan">Cara Pesan</a></li><li><a href="#kontak">Kontak</a></li></ul>
+<a class="btn" href="#kontak">Pesan Sekarang</a>
+</nav></header>
+
+<main id="atas">
+<div class="wrap hero">
+<div>
+<h1>Hari bahagia Anda, kami yang siapkan.</h1>
+<p>Nisabila Wedding Organizer menyewakan perlengkapan pesta dan pernikahan lengkap, dari pelaminan sampai sound system, dipasang rapi oleh tim kami.</p>
+<div class="cta"><a class="btn" href="#kontak">Tanya Ketersediaan</a><a class="btn alt" href="#sewa">Lihat Daftar Sewa</a></div>
+</div>
+<div class="arch" aria-hidden="true"><div><span class="big">N</span><small>Wedding Organizer<br>Sewa Perlengkapan Pesta</small></div></div>
+</div>
+
+<section id="sewa" class="soft"><div class="wrap">
+<h2>Daftar sewa perlengkapan</h2>
+<p class="lead">Pilih kategori untuk melihat alat yang tersedia. Harga menyesuaikan jumlah dan durasi sewa, jadi tanyakan penawaran lewat WhatsApp.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Kategori"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="alasan"><div class="wrap">
+<h2>Kenapa memilih Nisabila WO</h2>
+<p class="lead">Kami ingin Anda tenang, jadi semuanya dibuat sederhana.</p>
+<div class="why">
+<div><h3>Paket lengkap atau satuan</h3><p>Sewa satu jenis alat saja atau serahkan seluruh acara kepada kami.</p></div>
+<div><h3>Dipasang dan dibongkar tim</h3><p>Tim kami datang ke lokasi, memasang sebelum acara, dan membereskan sesudahnya.</p></div>
+<div><h3>Alat bersih dan terawat</h3><p>Setiap perlengkapan dicek sebelum dikirim agar siap pakai.</p></div>
+<div><h3>Konsultasi gratis</h3><p>Ceritakan tema dan jumlah tamu, kami bantu hitung kebutuhan alatnya.</p></div>
+</div></div></section>
+
+<section id="pesan" class="soft"><div class="wrap">
+<h2>Cara memesan</h2>
+<p class="lead">Empat langkah dari tanya sampai acara berjalan.</p>
+<ol class="steps">
+<li><b>Hubungi kami</b><span>Kirim tanggal, lokasi, dan jumlah tamu.</span></li>
+<li><b>Terima penawaran</b><span>Kami kirim daftar alat dan rincian biaya.</span></li>
+<li><b>Bayar uang muka</b><span>Tanggal Anda kami kunci setelah DP.</span></li>
+<li><b>Acara berlangsung</b><span>Kami pasang, Anda menikmati hari istimewa.</span></li>
+</ol>
+</div></section>
+
+<section id="kontak"><div class="wrap contact">
+<div>
+<h2>Pesan lewat WhatsApp</h2>
+<p class="lead">Isi formulir, lalu pesan Anda terbuka otomatis di WhatsApp dan siap dikirim.</p>
+<p><b>Telepon / WhatsApp 1:</b> <a href="https://wa.me/6285863489346">0858-6348-9346</a><br><b>Telepon / WhatsApp 2:</b> <a href="https://wa.me/6285798072603">0857-9807-2603</a><br><b>Alamat:</b> Parungkuda, Jawa Barat<br><b>Jam layanan:</b> Setiap hari, 08.00 sampai 21.00</p>
+</div>
+<form id="f">
+<div><label for="n">Nama</label><input id="n" required></div>
+<div><label for="t">Tanggal acara</label><input id="t" type="date" required></div>
+<div><label for="k">Kategori sewa</label><select id="k"></select></div>
+<div><label for="c">Catatan (jumlah tamu, lokasi, tema)</label><textarea id="c" rows="3"></textarea></div>
+<button class="btn" type="submit">Kirim ke WhatsApp</button>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Nisabila WO Wedding Organizer. Menyewakan perlengkapan pesta dan pernikahan.</div></footer>
+<a class="float" target="_blank" rel="noopener" href="https://wa.me/6285863489346?text=Halo%20Nisabila%20WO%2C%20saya%20ingin%20bertanya"><span aria-hidden="true">💬</span> Chat WhatsApp</a>
+
+<script>
+var WA="6285863489346";
+var D=[
+["Pelaminan & Dekorasi","💐","Pelaminan","Panggung pelaminan dengan bunga dan backdrop sesuai tema."],
+["Pelaminan & Dekorasi","🌸","Dekorasi Gerbang & Photo Spot","Gapura, arch bunga, dan sudut foto untuk tamu."],
+["Pelaminan & Dekorasi","🕯️","Dekorasi Meja Tamu","Centerpiece, taplak, dan hiasan meja."],
+["Tenda & Furnitur","⛺","Tenda & Tratak","Tenda berbagai ukuran dengan dinding dan plafon."],
+["Tenda & Furnitur","🪑","Kursi & Meja","Kursi tamu, kursi sofa, dan meja bulat atau panjang."],
+["Tenda & Furnitur","🛋️","Sofa & Lounge","Sofa untuk area VIP dan keluarga."],
+["Suara & Cahaya","🔊","Sound System","Speaker, mixer, dan mikrofon untuk akad dan resepsi."],
+["Suara & Cahaya","💡","Lighting","Lampu panggung, lampu hias, dan lampu sorot."],
+["Suara & Cahaya","🎤","Panggung & Hiburan","Panggung kecil untuk organ tunggal atau band."],
+["Katering & Pecah Belah","🍽️","Piring, Gelas & Sendok","Peralatan makan dan minum untuk tamu."],
+["Katering & Pecah Belah","🍲","Prasmanan & Chafing Dish","Meja prasmanan, wadah penghangat, dan tempat saji."],
+["Busana & Rias","👰","Busana Pengantin","Gaun, jas, dan kebaya untuk pengantin dan keluarga."]
+];
+var cats=["Semua"].concat(D.map(function(x){return x[0]}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),sel=document.getElementById("k"),cur="Semua";
+function show(){
+grid.innerHTML="";
+D.forEach(function(x){
+if(cur!=="Semua"&&x[0]!==cur)return;
+var d=document.createElement("div");d.className="item";
+d.innerHTML='<div class="ic" aria-hidden="true">'+x[1]+'</div><h3>'+x[2]+'</h3><p>'+x[3]+'</p><a class="tag" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Nisabila WO, saya ingin tanya harga sewa '+x[2])+'">Tanya harga</a>';
+grid.appendChild(d);
+});
+Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-pressed",b.textContent===cur)});
+}
+cats.forEach(function(c){
+var b=document.createElement("button");b.type="button";b.textContent=c;
+b.onclick=function(){cur=c;show()};tabs.appendChild(b);
+var o=document.createElement("option");o.textContent=c==="Semua"?"Paket lengkap":c;o.value=o.textContent;sel.appendChild(o);
+});
+show();
+document.getElementById("f").onsubmit=function(e){
+e.preventDefault();
+var m="Halo Nisabila WO, saya "+n.value+". Saya ingin menyewa: "+sel.value+". Tanggal acara: "+t.value+". Catatan: "+(c.value||"-");
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");
+};
+</script>
+</body>
+</html>
